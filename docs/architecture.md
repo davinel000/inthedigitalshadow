@@ -2,6 +2,10 @@
 
 **in the digital shadow** is built as a distributed TouchDesigner installation. The system separates visual capture, sound playback and recording, and OpenCV recognition across three computers so the installation can run as a spatial environment rather than a single-screen patch.
 
+![High-level system flow from Kinect capture, shadow memory, modular slots, sound computer, light poles, and four-sided projection output.](assets/diagrams/installation-system-flow.png)
+
+The system flow links realtime body capture, recorded shadow media, OpenCV allocation events, modular slot logic, visual mixing, light poles, and the sound computer. `Orchestrator`, `SlotDB`, and the modular slots sit at the center of the runtime system: they receive input from capture, recorded media, and the interaction station, then distribute state toward projection, light, and sound outputs.
+
 ## Distributed System
 
 ![Installation floor plan and system layout draft.](assets/installation_plan/Draft%20installation.png)
