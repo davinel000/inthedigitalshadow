@@ -14,3 +14,5 @@ Current templates:
   - dated event markers for overlays and annotations
 
 Use these as starting structures for your own material. Keep raw source data local if needed, then derive tables in the same shape.
+
+When using the published templates in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](../../docs/citation.md) for examples and permissions guidance.

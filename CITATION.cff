@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this project as a source, please cite it and credit the specific material you use."
+title: "in the digital shadow: An Embodied Debrief"
+authors:
+  - family-names: Romanov
+    given-names: Slava
+repository-code: "https://github.com/davinel000/inthedigitalshadow"
+url: "https://www.slavaromanov.art/2026/in-the-digital-shadow"
+abstract: "Documentation of a 2026 interactive audiovisual installation and artistic research project, including research methods, derived data, figures and TouchDesigner system snapshots."
+keywords:
+  - artistic research
+  - interactive installation
+  - Embodied Debrief
+  - TouchDesigner

@@ -1,61 +1,73 @@
-# Installation
+# How the installation works
 
-This directory is the public entry point for the TouchDesigner installation system.
+*in the digital shadow* is a self-running audiovisual memory system that visitors can inhabit and influence. This page describes the full-scale 2026 presentation at Halle 1, HfK Bremen. It is an entry point for artists and creative technologists interested in the mechanisms behind the work.
 
-The current committed system snapshots are stored in `data/curated/system/`:
+![Installation view. Photo: Jimi Liu.](../docs/assets/photos/selected/1_ids_jimi_liu.jpg)
 
-- `LOGIC.toe` - main visual computer.
-- `LOGIC.AUDIO.toe` - sound computer.
+## 1. What is in the room?
 
-The original working project folder is:
+- A **3 × 3 × 3 m Collection Chamber**: an aluminium-framed projection cube with three Azure Kinect depth cameras, projection surfaces and a resonating metal plate fitted with two piezo microphones.
+- **Six light-sound objects**: aluminium frames, fabric diffusers, DMX LED PAR lights and individual audio channels.
+- An **Allocate Station**: illuminated paper, a red marker, an under-camera recognition system and an ESP32-controlled LED layer.
+- **Two 6,500-lumen short-throw projectors**, ten audio output channels (four in the chamber and six around it), and three interconnected computers.
 
-```text
-P:/DIGITAL MEDIA/MASTER THESIS/LOGIC
-```
+[Draft spatial plan](../docs/assets/installation_plan/Draft%20installation.png) · [Technical rider](../docs/rider/in-the-digital-shadow-rider-en.pdf) · [Video documentation](../docs/assets/video_small/slavaromanov_in_the_digital_shadow_teaser.mp4)
 
-## System
+## 2. What happens when someone visits?
 
-The installation uses three computers:
+![Collection Chamber with projected shadows. Photo: Slava Romanov.](../docs/assets/photos/selected/2_ids_slava_romanov.JPG)
 
-- main TouchDesigner visual computer;
-- TouchDesigner sound computer;
-- OpenCV computer for red-mark recognition at the Allocate Station.
+The system is already active when a visitor enters the chamber. Three calibrated depth cameras provide a live point-cloud representation of the body alongside earlier recordings. Stepping onto or touching the resonating plate triggers a capture window of approximately 15 seconds. The system records a point-cloud fragment and corresponding contact or movement sound as a new shadow.
 
-The main system receives three Kinect Azure sources, calibrates them, and routes point-cloud and skeleton data into realtime and recorded shadow workflows. The sound system records and plays back sound fragments, spatializes them across 10 channels, and sends onset data back to the visual system. The OpenCV computer detects red marks and sends allocation events over OSC.
+A shadow has a shared identifier linking its visual and sonic material. The live visitor is represented across all four cube faces. Recorded traces, by contrast, are assigned to individual faces or to one of the six surrounding light-sound objects. At a light-sound object, the recorded sound is played back and the light responds primarily to its amplitude and onsets. The Orchestrator can recall these traces even after the visitor leaves.
 
-## Main TouchDesigner Project
+![The red-line interface. Photo: Slava Romanov.](../docs/assets/photos/selected/3_ids_slava_romanov.JPG)
 
-`LOGIC.toe` contains the main visual and interaction system:
+The Allocate Station offers another entry into the system. An under-camera OpenCV process detects newly drawn red lines and sends an OSC allocation event. A recorded shadow is assigned to an available slot; the selected slot flashes red and begins playback. The mark refers to a self-tracking practice from the preceding production, where each line represented a block of directed work.
 
-- `AZURES_IN` - Kinect Azure input and calibration.
-- `IN` / `OUT` - OSC and TouchDesigner network IO.
-- `Orchestrator` - installation modes, timing, and process state.
-- `ShadowDB` - recorded shadow metadata.
-- `SlotDB` - screen/light slot assignment.
-- `slots` - modular visual, audio, point, and light behavior.
-- `point_mixer` and `point_effectors` - point-cloud routing and effects.
-- `spatialization` - distributed pole and station spatial control.
-- `visual_out` - layered four-sided render and projection mapping.
+## 3. Visitor flow and system states
 
-## Sound TouchDesigner Project
+Visitors can enter and observe, wander through the room, step into the Collection Chamber, or draw a red line at the Allocate Station. They encounter both their own live presence and traces left by previous visitors; they can repeat either interaction or leave at any point.
 
-`LOGIC.AUDIO.toe` contains the sound system:
+The visitor flow connects three levels: visitor interaction, audiovisual feedback and system state. Recorded depth and sound become a stored trace; allocation recalls a trace through weighted-random selection, either autonomously or following a red-line gesture. Playback takes place on a cube face (depth and sound) or in a light-sound object (light and sound). Sustained overload can lead to Flush.
 
-- `IN` - TouchDesigner network input from the main system.
-- `AUDIO_IN` - audio input and onset source.
-- `audio_mixer` - replicated audio slot mixer.
-- `slots` - slot-based audio playback and media selection.
-- `OUT` - onset output back to the main system.
+![Visitor flow: visitor interaction, audiovisual feedback and system states. Diagram: Slava Romanov.](../docs/assets/installation_plan/user-flow.png)
 
-## Current Publication State
+[View the full-size diagram](../docs/assets/installation_plan/user-flow.png). The [original thesis state diagram (figure 12)](../docs/assets/thesis_figures/figure_12_logic_states.jpg) is retained as a research reference.
 
-This package publishes the installation as a documented working state, not as a generic one-click release. Reuse requires the original hardware context or a deliberate adaptation pass:
+The software states documented in the production patch are `EMPTY`, `IDLE` (wandering recall), `COLLECTING`, `OVERLOADED` and `FLUSH`. Brief overload can return to circulation; sustained overload (over 20 seconds in the visitor-flow diagram) can initiate Flush. During Flush, active playback slots are released in sequence and sensing is disabled. The system then returns to Empty before resuming autonomous recall.
 
-- computers for the main visual system, sound system, and OpenCV input;
-- three Kinect Azure devices;
-- local network interface connecting the computers;
-- audio interface and 10-channel speaker layout;
-- projection/mapping setup;
-- selected media/config folders from the working `LOGIC` directory.
+Collect, Allocate, Delegate and Overload are the research lenses. They are related to the installation's states and interactions, but are not a one-to-one list of software states.
 
-See [TouchDesigner architecture](../docs/architecture.md) and [reproduction notes](../docs/known-limitations.md).
+## 4. How is it implemented?
+
+| Computational role | Responsibility |
+| --- | --- |
+| Visual computer (`LOGIC.toe`) | Depth-camera calibration, live and recorded point clouds, memory and slot assignment, state management, projection and spatial control |
+| Sound computer (`LOGIC.AUDIO.toe`) | Recording and playback of corresponding sonic fragments, ten-channel output, onset analysis returned to the visual system |
+| Allocate computer (OpenCV) | Under-camera red-line detection and OSC events |
+
+The central `Orchestrator` manages system state and timing. `ShadowDB` tracks recorded shadows and their metadata; `SlotDB` manages limited screen and light slots. Cloned slot components provide reusable point, sound and light playback behavior.
+
+### Projection on the cube
+
+Two short-throw projectors rated at 6,500 lumens each were positioned diagonally opposite one another, approximately 3 m from the respective corners of the 3 × 3 × 3 m cube. Each projector covers two adjacent vertical faces.
+
+The point-cloud renderer uses orthographic projection along a continuous, closed four-face perimeter, with the wraparound seam at one corner. A live visitor is rendered across all four faces, while recorded shadows are assigned to individual faces or recalled through a light-sound object.
+
+In TouchDesigner, four logical faces are assembled into a shared, paired image. Kantan Mapper maps the individual faces into a linear output layout for the two projectors, with two faces per projector. This separates the rendering geometry from the physical projector geometry and allows the mapping to be adapted to a new setup. See [visual output architecture](../docs/architecture.md#visual-output-and-mapping) for module names.
+
+## 5. What can I reuse?
+
+The [TouchDesigner system snapshots](../data/curated/system) contain the production visual and audio projects. They are useful for studying the separation of capture, memory, state, slots, visual rendering and sound. They are not a standalone demo; local paths, missing runtime media, devices and network configuration may require adaptation.
+
+For a new experiment, a useful conceptual starting point is a small system that records a trace, stores its metadata and independently recalls it into one output slot. Additional inputs, slots, sound and light can be introduced as needed. This is a suggested adaptation, not a tested minimal build distributed in the repository.
+
+- [TouchDesigner architecture and module reference](../docs/architecture.md)
+- [Setup and known limitations](../docs/known-limitations.md)
+- [Research reuse guide](../docs/reproduce.md)
+- [Extended project documentation](../docs/hfk-bremen/extended-documentation.md)
+
+The public package does not include all local scripts, runtime assets or the private research corpus. Do not assume that previously recorded visitor material can be shared or reused; see the [data policy](../docs/data-policy.md).
+
+When using the installation's concepts or technical approaches in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](../docs/citation.md) for examples and permissions guidance.
