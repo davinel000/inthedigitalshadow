@@ -31,9 +31,9 @@ Visitors can enter and observe, wander through the room, step into the Collectio
 
 The visitor flow connects three levels: visitor interaction, audiovisual feedback and system state. Recorded depth and sound become a stored trace; allocation recalls a trace through weighted-random selection, either autonomously or following a red-line gesture. Playback takes place on a cube face (depth and sound) or in a light-sound object (light and sound). Sustained overload can lead to Flush.
 
-<!-- The author's separate Figma User Flow export is to be added here as ../docs/assets/installation_plan/user-flow.webp. The thesis figure below documents system states, not the full visitor flow. -->
+![Visitor flow: visitor interaction, audiovisual feedback and system states. Diagram: Slava Romanov.](../docs/assets/installation_plan/user-flow.png)
 
-![Installation state logic — thesis figure 12.](../docs/assets/thesis_figures/figure_12_logic_states.jpg)
+[View the full-size diagram](../docs/assets/installation_plan/user-flow.png). The [original thesis state diagram (figure 12)](../docs/assets/thesis_figures/figure_12_logic_states.jpg) is retained as a research reference.
 
 The software states documented in the production patch are `EMPTY`, `IDLE` (wandering recall), `COLLECTING`, `OVERLOADED` and `FLUSH`. Brief overload can return to circulation; sustained overload (over 20 seconds in the visitor-flow diagram) can initiate Flush. During Flush, active playback slots are released in sequence and sensing is disabled. The system then returns to Empty before resuming autonomous recall.
 

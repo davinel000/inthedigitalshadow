@@ -184,7 +184,7 @@ OpenCV computer
 
 ## Visitor interaction and state diagram
 
-See [How the installation works](../installation/README.md#2-what-happens-when-someone-visits) for the visitor-facing flow and the original thesis state diagram. The thesis state diagram and the visitor interaction pathways describe different levels of the system.
+See the [visitor flow and system states](../installation/README.md#3-visitor-flow-and-system-states) for the diagram connecting visitor actions, audiovisual feedback and runtime states. The [original thesis state diagram](assets/thesis_figures/figure_12_logic_states.jpg) remains available as a research reference.
 
 ## Repository Notes
 
