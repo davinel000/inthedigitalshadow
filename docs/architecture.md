@@ -119,7 +119,11 @@ The visual output layer uses cloned mixers, croppers, face strips, overlays, sli
 
 The [extended documentation](hfk-bremen/extended-documentation.md#technical-architecture) records **two projectors** for the full-scale 3 × 3 × 3 m cube. The four logical face outputs belong to the rendering pipeline; they do not imply four physical projectors. Kantan Mapper is the mapping stage between the layered face output and projection onto the physical surfaces.
 
-The exact projector positions, optical configuration, face-to-projector routing and calibration sequence are not specified in the inspected text documentation. They need to be recorded from the installation setup before this section can serve as a physical reconstruction guide. See the [draft floor plan](assets/installation_plan/Draft%20installation.png) and [technical rider](rider/in-the-digital-shadow-rider-en.pdf).
+In the original installation, two 6,500-lumen short-throw projectors were placed diagonally opposite each other, approximately 3 m from the respective cube corners. Each projector covers two adjacent faces. The point-cloud rendering uses orthographic projection along a closed four-face perimeter, with the wraparound seam at one corner. The four logical faces are assembled into a shared, paired image; Kantan Mapper routes them into the linear output layout of the two projectors, two faces per projector.
+
+Live point-cloud content is rendered across all four faces. A recorded shadow is assigned to an individual face or represented at a light-sound object, where audio amplitude and onsets primarily drive the light response. This distinction between live presence and stored traces is part of the slot architecture.
+
+See the [draft floor plan](assets/installation_plan/Draft%20installation.png) and [technical rider](rider/in-the-digital-shadow-rider-en.pdf). Exact lens model, mounting heights, output resolution and calibration procedure are not specified here.
 
 ## Sound Computer
 
@@ -180,7 +184,7 @@ OpenCV computer
 
 ## Visitor interaction and state diagram
 
-See [How the installation works](../installation/README.md#2-what-happens-when-someone-visits) for the visitor-facing flow and the original thesis state diagram. The state diagram and the input pathways describe different levels of the system.
+See [How the installation works](../installation/README.md#2-what-happens-when-someone-visits) for the visitor-facing flow and the original thesis state diagram. The thesis state diagram and the visitor interaction pathways describe different levels of the system.
 
 ## Repository Notes
 
@@ -193,3 +197,15 @@ The repository separates the installation system from research, documentation, a
 - optional documentation and publication assets.
 
 The current publication is a documented working state of the installation. Full portability requires a separate adaptation pass for paths, devices, network addresses, and content dependencies.
+
+## Topics for future technical notes
+
+A more detailed architecture reference could cover the following reusable techniques, without making them requirements for the current documentation:
+
+- Multi-camera point-cloud calibration and shared coordinates.
+- Synchronized depth and audio capture; linked shadow identifiers and lifecycle.
+- Slot-based playback, weighted-random selection, and autonomous state transitions.
+- Orthographic perimeter rendering, face composition, and projector calibration.
+- Ten-channel audio playback and onset/amplitude-driven DMX light behavior.
+- OpenCV red-line recognition and OSC integration as a modular input.
+- A reduced demonstrator and startup/configuration notes for adaptation.
