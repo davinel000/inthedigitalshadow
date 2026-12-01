@@ -1,398 +1,44 @@
-# Reproduce
+# Reusing the research method
 
-This repository is meant to be reused with an agent such as Codex or Claude Code. The useful path is to start from one analytical block, reconstruct a reduced local dataset, and only then build public-safe tables or figures.
+This guide is for artists, designers and researchers who want to examine their own creative production through the traces it leaves behind. For the physical installation and TouchDesigner system, see [How the installation works](../installation/README.md).
 
-## Source Types
+Embodied Debrief uses project residue — files, plans, budgets, conversations, notes and embodied observations — to revisit a completed production. The four modes below are working lenses developed for one situated case, rather than a universal model or a validated diagnostic instrument.
 
-### Exported Sources
+## Start with one question
 
-- ChatGPT export centered on `conversations.json`
-- Telegram desktop export with `result.json`
-- Mi Fitness data-copy package with CSV tables
+Choose one completed project and one question that its surviving traces might help you investigate. You do not need to collect every type of data or use an LLM.
 
-### Windows File System Sources
+| Lens | Question | Possible source material | Public example |
+| --- | --- | --- | --- |
+| Collect | How did the project accumulate mass? | File timestamps and sizes, message counts, spending, material acquisitions, shared-document history | [Project mass](../data/derived/project_mass), [Collect figure](../data/derived/figures/collect.svg) |
+| Allocate | How were limited time, attention and resources assigned? | Planned schedule, actual timeline, budget, self-tracking marks | [Allocation tables](../data/derived/allocate), [Allocate figure](../data/derived/figures/allocate.svg) |
+| Delegate | What work was handed to humans or machines, and what work returned? | Your own request-bearing messages, responses and follow-up actions | [Delegation tables](../data/derived/delegate), [task-type comparison](../data/derived/figures/delegate_request.svg), [uptake comparison](../data/derived/figures/delegate_uptake.svg) |
+| Overload | Where did the project exceed available capacity, and what persisted afterward? | Reconstructed events, notes, optional sleep and heart-rate records | [Overload tables](../data/derived/overload), [phase comparison](../data/derived/figures/overload_phase_comparison.svg) |
 
-- a selected project folder on Windows
-- optional `.toe` subset
-- optional backup-heavy folders such as `/Backup/*.toe`
+## A minimal workflow
 
-This source works relatively well when the project accumulates files over time and older versions remain in the folder structure instead of being fully overwritten.
+1. Set a project boundary and date range. Write down what you want to understand.
+2. Select a small, relevant source set. Keep private material local; do not collect data just because it exists.
+3. Build a dated table with a consistent unit (event, day, week or phase). Record the source, transformation and uncertainty of each layer.
+4. Aggregate and visualize the table. Use the [public templates](../data/templates) and [derived figures](../data/derived/figures) as reference structures.
+5. Read the resulting patterns alongside your own recollections and production context. Record what the traces cannot establish.
 
-### Structured Local Source Tables
+### Notes on each lens
 
-- recognized schedule CSV
-- recognized project schedule from a Gantt-like planning image
-- structured budget CSV
-- recovered project timeline CSV
+**Collect.** A scan of surviving files gives an observed lower bound, not a complete history of production. Deleted files and overwritten versions may be invisible. Separate file accumulation from save frequency; compare different units through clearly labeled normalization rather than adding them together.
 
-### Observed Manual Source Layers
+**Allocate.** Keep planned and reconstructed actual work separate. The red marks in this project recorded directed blocks of attention, not completed tasks, and cover only a limited period.
 
-- FigJam revision-history observations turned into an event log
-- manually reduced red-mark counts
-- overload-event recovery tables
+**Delegate.** Define request and uptake categories before coding. Distinguish the population of messages from the subsets used for task and uptake comparisons; document exclusions and denominators. An optional local model can assist annotation, with manual review of ambiguous cases. The public tables are descriptive aggregates, not evidence that one type of collaborator is universally more efficient.
 
-### Human-Guided Narrative Sources
+**Overload.** Reconstruct chronology and define phases independently of wearable metrics. Align optional physiological summaries afterward. Treat them as partial, context-dependent observations, not clinical measurements or proof of causation.
 
-- dictation
-- calendar comments
-- reviewed notes
-- recalled chat episodes
-- psychological notes
-- reviewed phone photos
+## What is reproducible here?
 
-The important point is not the source object by itself, but the structured output produced from it: recognized schedules, recovered timelines, dated event logs, reduced markers, and other stable local tables that can be aggregated in the same way as the project datasets here.
+The repository includes reduced tables, figure files, a small collection of CSV templates and methodological explanations. These allow inspection of published patterns and adaptation of the approach to other material. The full private analysis corpus, local `delegate-analysis` pipeline, registries and manual review records are not included. The repository is therefore not a turnkey reproduction of the complete original analysis.
 
-## Minimal Path
+The [detailed source and processing reference](reproduce-reference.md) records the original workflows and local tool names for readers who want more depth. Those names are historical references, not commands that can be run from this repository.
 
-1. Pick one block:
-   - `filesystem project mass`
-   - `expanded collect`
-   - `allocate`
-   - `delegate`
-   - `overload`
-2. Keep raw and text-bearing sources local.
-3. Reconstruct one stable local source table first.
-4. Map that table to the nearest public output or template.
-5. Build reduced aggregates before building figures.
+## Privacy and interpretation
 
-## Block By Block
-
-### Filesystem Project Mass
-
-Use this when you want a lower-bound chronology of project accumulation from a surviving folder.
-
-Source data:
-
-- a selected project folder on Windows
-- file timestamps
-- file sizes
-- extensions
-- optionally `.toe` files
-- optionally backup-heavy folders that preserve older states
-
-How it was obtained:
-
-- local scan of the surviving project folder
-
-Local processing:
-
-1. scan the folder snapshot
-2. read `created`, `modified`, `size`, and `extension`
-3. derive file-created and file-modified events
-4. aggregate them into daily growth tables
-5. split out `.toe` as a separate curve when useful
-
-Reference script and tool:
-
-- `delegate-analysis/src/delegation_log/project_mass.py`
-  - Purpose: scan one or more folders and build file-growth tables
-  - Useful for: all-files project mass, `.toe` subset, backup-like file detection, optional git activity
-  - Limit: reconstructs from the current surviving snapshot
-  - Quick run on Windows: from `delegate-analysis`, run `project_mass.cmd`
-
-Public outputs:
-
-- [project_mass_summary.csv](../data/derived/project_mass/project_mass_summary.csv)
-- [project_mass_daily.csv](../data/derived/project_mass/project_mass_daily.csv)
-- [project_mass_toe_daily.csv](../data/derived/project_mass/project_mass_toe_daily.csv)
-
-Public explanation:
-
-- this is a filesystem reconstruction from surviving files
-- cumulative values are observed lower bounds
-- the method works best when files accumulate and earlier versions remain visible in the folder structure
-
-### Expanded Collect
-
-Use this when you want the thesis-facing `Collect` layer rather than folder chronology alone.
-
-Source data:
-
-- filesystem daily tables
-- filtered message counts
-- request tables
-- structured budget CSV
-- budget-derived physical-item layer
-- FigJam revision-history observations
-- project timeline markers
-
-How it was obtained:
-
-- some layers came from exports and scripts
-- some were manually observed and turned into stable local tables
-
-Local processing:
-
-1. derive filesystem mass tables
-2. reduce messages and requests to countable time-based layers
-3. structure budget into a stable CSV
-4. derive physical items from budget where relevant
-5. turn FigJam revision observations into an observed event log
-6. align layers by day or week
-7. assemble a composite mass table for figure work
-
-Reference script and tool:
-
-- `delegate-analysis/src/delegation_log/collect_mass.py`
-  - Purpose: merge several trace layers into a thesis-facing `Collect` composition
-  - Useful for: combined digital, communicative, financial, material, and shared-documentation accumulation
-  - Limit: depends on prior local structuring of several inputs
-
-Public explanation:
-
-- this is a composite accumulation layer, not just a folder scan
-- the shared-documentation layer comes from observed FigJam revision history
-
-### Allocate
-
-Use this when you want to reconstruct intended allocation, spending rhythm, and occupied time.
-
-Source data:
-
-- recognized schedule CSV
-- structured budget CSV
-- recovered project timeline CSV
-- manually reduced red-mark counts
-
-How it was obtained:
-
-- the schedule was already a recognized and cleaned source table
-- the project schedule was digitized from a Gantt-like planning artifact into a stable schedule table
-- the budget was structured from the workbook into CSV
-- the timeline was recovered into a separate project table
-- red marks were manually reduced from local material
-
-Local processing:
-
-1. normalize schedule blocks
-2. aggregate budget by week and source
-3. reduce project timeline to readable markers
-4. align timeline, budget, and schedule layers
-5. add red-mark counts where needed
-
-Reference script and tool:
-
-- `delegate-analysis/src/delegation_log/allocate_viz.py`
-  - Purpose: assemble the public allocation layer from schedule, budget, and recovered timeline tables
-  - Useful for: timeline dataset, weekly budget, event markers, figure outputs
-  - Limit: depends on already structured local source tables
-
-Important note:
-
-- red marks were an important self-reflective and presentation layer
-- they covered only the two densest weeks of work
-- they did not enter the final publication visualizations as a full figure layer
-
-Public outputs:
-
-- [allocate_budget_weekly.csv](../data/derived/allocate/allocate_budget_weekly.csv)
-- [allocate_timeline_dataset.csv](../data/derived/allocate/allocate_timeline_dataset.csv)
-- [allocate_event_markers.csv](../data/derived/allocate/allocate_event_markers.csv)
-
-### Delegate
-
-Use this when your material includes requests, responses, and continued work across chats.
-
-Source data:
-
-- ChatGPT `conversations.json`
-- Telegram `result.json`
-- ChatGPT project membership HTML
-- actor and chat registries
-
-How it was obtained:
-
-- platform exports plus local registries
-
-Local processing:
-
-1. import exports
-2. normalize messages into one schema
-3. preserve `text_raw`
-4. derive `text_analysis` as a compressed analytical text layer
-5. anonymize identifiers and redact PII
-6. assign project and actor labels
-7. filter by project and date
-8. extract request or delegation events
-9. build `request -> response -> uptake` structures
-10. enrich with task and uptake coding
-11. export reduced comparison tables
-
-Coding logic:
-
-- task categories came from an explicit codebook
-- uptake categories also came from an explicit coding scheme
-- these categories were filled through rules, manual audit, and targeted model assistance
-- manual adjudication remained authoritative
-
-Important method note:
-
-- the early spine was loop-based
-- later work also used a broader relation-oriented self-message layer
-
-Reference scripts and tools:
-
-- `delegate-analysis/src/delegation_log/importers.py`
-  - Purpose: parse Telegram and ChatGPT exports into one message table
-- `delegate-analysis/src/delegation_log/normalize.py`
-  - Purpose: standardize fields and build `text_raw` / `text_analysis`
-- `delegate-analysis` CLI pipeline
-  - Purpose: import, normalize, anonymize, filter, extract events, build loops, classify uptake, export aggregates
-  - Limit: private corpora, registries, and manual audit layers remain local
-
-Public outputs:
-
-- [delegate_task_type_comparison.csv](../data/derived/delegate/delegate_task_type_comparison.csv)
-- [delegate_uptake_comparison.csv](../data/derived/delegate/delegate_uptake_comparison.csv)
-
-Public explanation:
-
-- public `delegate_*` files are reduced aggregates built from private annotated communication corpora
-
-### Overload
-
-Use this when you want to align reconstructed project chronology with embodied traces.
-
-Source data:
-
-- Mi Fitness raw export
-- recovered project timeline
-- overload-event recovery tables
-- dictation, calendar traces, chat review, and notes used in chronology recovery
-
-How it was obtained:
-
-- Mi Fitness came from exported raw tables
-- chronology and overload events were reconstructed locally from multiple sources
-
-Local processing:
-
-1. parse heart-rate, sleep, activity, and summary tables
-2. reconstruct project chronology
-3. define project phases from chronology and interpretive framing
-4. align physiological traces to those phases
-5. aggregate by day, week, and phase
-6. export summary and figure-ready tables
-
-Important method note:
-
-- phases were not discovered by physiology
-- chronology and interpretive phase logic came first
-- physiology was aggregated against that phase scaffold afterward
-
-Reference scripts and tools:
-
-- `delegate-analysis/src/delegation_log/fitness.py`
-  - Purpose: parse Mi Fitness raw CSV into heart-rate, activity, sleep, and daily-summary tables
-- `delegate-analysis/src/delegation_log/overload_phase_analysis.py`
-  - Purpose: phase-level aggregation and comparison
-  - Limit: depends on a recovered chronology and locally assembled event frame
-
-Public outputs:
-
-- [overload_phase_summary_fitness.csv](../data/derived/overload/overload_phase_summary_fitness.csv)
-- [overload_timeline_weekly.csv](../data/derived/overload/overload_timeline_weekly.csv)
-
-Public explanation:
-
-- this is a phase-based embodied overlay aligned to reconstructed project chronology
-
-## Keep Private Data Local
-
-For text-bearing, health-bearing, or strongly identifying corpora, the working rule is simple:
-
-1. parse locally
-2. reduce locally
-3. anonymize locally where needed
-4. run model-assisted steps only on safe local subsets or local infrastructure
-5. publish only reduced tables and figures
-
-This is especially important for:
-
-- third-party chat messages
-- private notes
-- raw health exports
-- personal photo collections
-- dictated recollections and memory notes
-- raw filesystem inventories with sensitive paths
-
-## Local LLM Workflow
-
-Two practical routes:
-
-- LM Studio with local OpenAI-compatible server
-- Ollama with a local Qwen model
-
-Official references:
-
-- [LM Studio local server docs](https://lmstudio.ai/docs/developer/core/server)
-- [LM Studio OpenAI-compatible API](https://lmstudio.ai/docs/app/api/endpoints/openai//)
-- [Ollama docs](https://docs.ollama.com/index)
-- [Qwen3 quickstart](https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/quickstart.md)
-
-For Qwen 3, non-thinking mode is the useful default for structured annotation. The official docs describe both `enable_thinking=False` and `/no_think`.
-
-## Minimal Prompt Pattern
-
-For bounded local message annotation:
-
-```text
-You are annotating one row from a private research corpus.
-Classify only the current message.
-Use the surrounding messages only as context.
-Return valid JSON only.
-Do not quote the source text.
-
-Task:
-- decide whether the current message contains a request
-- if yes, assign one primary task type
-- if relevant, assign uptake category
-
-Allowed labels:
-- request_presence: yes | no | unclear
-- task_type: analysis | coding | writing | planning | coordination | technical_setup | research | creative | admin_legal | other
-- uptake_label: accept | clarify | modify | challenge | defer | reject | none | result_report | unknown
-
-Previous message:
-{{previous_message_summary}}
-
-Current message:
-{{message_text}}
-
-Next message:
-{{next_message_summary}}
-```
-
-For Qwen 3, append `/no_think` in the final user turn or configure non-thinking mode in the serving layer.
-
-## Human-Guided Sources
-
-Some project traces did not start as clean exports. They were turned into structured inputs through a human-guided step first.
-
-Typical cases:
-
-- FigJam revision-history observations
-- project schedule images or Gantt-like planning views
-- calendar comments or schedule remarks
-- recalled chat episodes
-- dictated memory notes
-- reviewed phone photos
-
-Working pattern:
-
-1. describe the material locally in plain language
-2. have the agent structure it into dated rows, schedule blocks, or event markers
-3. correct names, dates, and sequence manually
-4. merge the cleaned result with the closest block
-
-Good agent asks:
-
-- "Turn this dictated recollection into dated event markers."
-- "Turn this project schedule image into a structured schedule table."
-- "Convert these calendar comments into a timeline table."
-- "Structure these manually observed FigJam revision events into a daily log."
-- "Review these photo notes and extract project-relevant dated events only."
-
-## Principle
-
-Reuse the structure. Start with one block, one stable local source table, and one reduced public-safe output.
+Work locally with raw chats, health exports, private notes and identifiable records. Publish only reviewed, appropriately reduced or anonymized outputs. See [Data Policy](data-policy.md) and [Methodology](methodology.md). The [key findings](key-findings.md) and [thesis](../romanov_in_the_digital_shadow.pdf) explain the original case and its limits.

@@ -117,6 +117,10 @@ The `main_mixer` structure uses a four-sided screen split:
 
 The visual output layer uses cloned mixers, croppers, face strips, overlays, sliders, and Kantan Mapper components. This is the main layered render pipeline for four-sided projection mapping.
 
+The [extended documentation](hfk-bremen/extended-documentation.md#technical-architecture) records **two projectors** for the full-scale 3 × 3 × 3 m cube. The four logical face outputs belong to the rendering pipeline; they do not imply four physical projectors. Kantan Mapper is the mapping stage between the layered face output and projection onto the physical surfaces.
+
+The exact projector positions, optical configuration, face-to-projector routing and calibration sequence are not specified in the inspected text documentation. They need to be recorded from the installation setup before this section can serve as a physical reconstruction guide. See the [draft floor plan](assets/installation_plan/Draft%20installation.png) and [technical rider](rider/in-the-digital-shadow-rider-en.pdf).
+
 ## Sound Computer
 
 The sound computer runs a separate TouchDesigner project, `LOGIC.AUDIO.toe`.
@@ -173,6 +177,10 @@ OpenCV computer
   -> red-mark detection
   -> OSC events to main visual computer
 ```
+
+## Visitor interaction and state diagram
+
+See [How the installation works](../installation/README.md#2-what-happens-when-someone-visits) for the visitor-facing flow and the original thesis state diagram. The state diagram and the input pathways describe different levels of the system.
 
 ## Repository Notes
 
