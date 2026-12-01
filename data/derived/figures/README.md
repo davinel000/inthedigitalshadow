@@ -14,3 +14,5 @@ Files:
 - `logic_states.svg`
 - `overload_phase_comparison.svg`
 - `overload_timeline.svg`
+
+When using the published figures in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](../../../docs/citation.md) for examples and permissions guidance.

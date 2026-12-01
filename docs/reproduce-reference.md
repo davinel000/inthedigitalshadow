@@ -396,3 +396,5 @@ Good agent asks:
 ## Principle
 
 Reuse the structure. Start with one block, one stable local source table, and one reduced public-safe output.
+
+When using the documented analytical workflows in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](citation.md) for examples and permissions guidance.

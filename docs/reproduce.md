@@ -42,3 +42,5 @@ The [detailed source and processing reference](reproduce-reference.md) records t
 ## Privacy and interpretation
 
 Work locally with raw chats, health exports, private notes and identifiable records. Publish only reviewed, appropriately reduced or anonymized outputs. See [Data Policy](data-policy.md) and [Methodology](methodology.md). The [key findings](key-findings.md) and [thesis](../romanov_in_the_digital_shadow.pdf) explain the original case and its limits.
+
+When using the Embodied Debrief method, datasets or figures in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](citation.md) for examples and permissions guidance.

@@ -60,6 +60,14 @@ Selected technical documentation for the installation system is available here:
 - Project page: [slavaromanov.art/2026/in-the-digital-shadow](https://www.slavaromanov.art/2026/in-the-digital-shadow)
 - Thesis PDF: [romanov_in_the_digital_shadow.pdf](romanov_in_the_digital_shadow.pdf)
 
+## Citation and attribution
+
+If you use this project's research, data, diagrams or technical approaches in your own work, please credit Slava Romanov and link to the relevant source.
+
+Romanov, Slava. (2026). *in the digital shadow: An Embodied Debrief*. Interactive audiovisual installation and artistic research repository. https://github.com/davinel000/inthedigitalshadow
+
+See [Citation and attribution](docs/citation.md) for examples covering research, artwork, technical adaptations, media and AI-assisted reuse. Structured citation metadata is available in [CITATION.cff](CITATION.cff). Attribution does not itself grant permission to reuse protected material.
+
 ## AI-Assisted Workflow
 
 Parts of the repository documentation, scripting, editorial restructuring, and selected analysis support were developed with assistance from GPT Codex and other local or hosted language models. Curation, interpretation, selection, redaction, and final responsibility remain with the author.

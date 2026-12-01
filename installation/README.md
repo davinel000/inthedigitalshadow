@@ -69,3 +69,5 @@ For a new experiment, a useful conceptual starting point is a small system that 
 - [Extended project documentation](../docs/hfk-bremen/extended-documentation.md)
 
 The public package does not include all local scripts, runtime assets or the private research corpus. Do not assume that previously recorded visitor material can be shared or reused; see the [data policy](../docs/data-policy.md).
+
+When using the installation's concepts or technical approaches in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](../docs/citation.md) for examples and permissions guidance.

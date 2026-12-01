@@ -198,6 +198,10 @@ The repository separates the installation system from research, documentation, a
 
 The current publication is a documented working state of the installation. Full portability requires a separate adaptation pass for paths, devices, network addresses, and content dependencies.
 
+## Attribution
+
+When adapting the documented architecture or its components, credit Slava Romanov and identify the original source and your modifications. See [Citation and attribution](citation.md).
+
 ## Topics for future technical notes
 
 A more detailed architecture reference could cover the following reusable techniques, without making them requirements for the current documentation:

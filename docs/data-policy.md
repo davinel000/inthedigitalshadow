@@ -45,3 +45,5 @@ Public outputs document the results of those steps without exposing raw unsafe i
 ## AI Assistance Note
 
 This project used AI systems as editorial, analytical, and technical assistants at selected stages. This includes help with code, restructuring, drafting, and limited analysis support. These systems did not replace authorial responsibility.
+
+When using public datasets or research outputs in another project, publication or AI-assisted output, please credit Slava Romanov and link to the specific source. See [Citation and attribution](citation.md) for examples and permissions guidance.
